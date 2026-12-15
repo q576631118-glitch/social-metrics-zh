@@ -1,12 +1,29 @@
 # social-metrics-zh
 
-[在线体验](https://q576631118-glitch.github.io/social-metrics-zh/demo/)
+[在线体验](https://q576631118-glitch.github.io/social-metrics-zh/demo/) · [npm 安装包](https://www.npmjs.com/package/social-metrics-zh) · [反馈数字格式](https://github.com/q576631118-glitch/social-metrics-zh/issues/new)
 
 [English](README.md) · [模拟表格](examples/douyin.csv) · [演示源码](demo/index.html)
 
 用于清洗中文社媒报表的 JavaScript 库。只处理你提供的数据，无运行时依赖，不登录或采集平台。
 
 npm 安装：`npm install social-metrics-zh@0.2.0`，使用 `const { analyze } = require('social-metrics-zh');`。下方示例在源码目录运行。
+
+## 商家复盘案例：哪些播放量应该计入分母？
+
+我们在自研的本地商家运营系统中使用 v0.2.0，处理快速复盘录入、账号汇总和导入校验。浏览器测试使用隔离数据库和模拟导入，未连接真实平台账号。下表是模拟数据，不代表客户业绩。
+
+|作品|播放量|咨询人数|咨询人数 ÷ 播放量|
+|---|---:|---:|---:|
+|A|１．２万 → 12,000|24|0.20%|
+|B|3,000|0|0%|
+|C|5,000|未填写|—|
+|E|0|0|—|
+
+本例只统计播放量大于零且咨询人数已知的作品。B 明确没有咨询，必须计入；C 没填，不能当作零；E 没有播放，不计算比例。因此结果是 **24 ÷ 15,000 = 0.16%**，不是简单平均两条比例得到的 0.10%。这不是按独立访客去重的转化率。
+
+在源码根目录运行 `node --test merchant-review.test.js`，可复现[完整六条记录](merchant-review.test.js)，另两条是重复的 A 和播放量误写成 `1,23` 的 D。汇总口径由示例定义，不是库的默认规则。调用方须按商家、账号、平台和统计周期分批，组件本身不管理账号权限。
+
+遇到识别不准的格式？请在 [Issues](https://github.com/q576631118-glitch/social-metrics-zh/issues/new) 提供字段名、模拟输入、预期值和实际值。不要上传账号截图、客户资料或原始报表。
 
 ## 快速体验
 

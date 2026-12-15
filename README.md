@@ -1,6 +1,8 @@
 # social-metrics-zh
 
-[Try the live demo](https://q576631118-glitch.github.io/social-metrics-zh/demo/)
+Normalize Chinese social metrics locally. Keep a reported zero distinct from missing data.
+
+[Live demo](https://q576631118-glitch.github.io/social-metrics-zh/demo/) · [npm](https://www.npmjs.com/package/social-metrics-zh) · [Report a format](https://github.com/q576631118-glitch/social-metrics-zh/issues/new)
 
 [中文指南](README.zh-CN.md) · [Sample CSV](examples/douyin.csv) · [Contributing](CONTRIBUTING.md)
 
@@ -11,6 +13,33 @@ For the source examples below, clone the repository and run
 `python3 -m http.server 8974 --bind 127.0.0.1` at the repository root and visit
 http://127.0.0.1:8974/demo/ . The demo processes pasted data locally and previews
 up to 100 rows and 100 issues. Downloaded JSON includes all results and IDs.
+
+## Merchant review: which views belong in the denominator?
+
+We integrated v0.2.0 into our local merchant operations app for review entry,
+account summaries and import validation. We tested the workflow with an isolated
+database and simulated imports, not live platform accounts. This is a first-party
+integration, not a customer endorsement. The following figures are synthetic.
+
+| Post | Views | Inquiries | Inquiries / views |
+|---|---:|---:|---:|
+| A | １．２万 → 12,000 | 24 | 0.20% |
+| B | 3,000 | 0 | 0% |
+| C | 5,000 | unknown | — |
+| E | 0 | 0 | — |
+
+For this example, include only positive views with known inquiries. B counts;
+C and E do not. **24 / 15,000 = 0.16%**, not the unweighted average of 0.10%.
+This is a ratio of reported events to views, not a unique visitor conversion rate.
+The aggregation policy belongs to the example, not the parser.
+
+Run [the six-record case](merchant-review.test.js) from a source checkout:
+`node --test merchant-review.test.js`. It also checks that a duplicate A and
+malformed count on D are skipped. Process each merchant, account, platform and
+observation window separately. The library does not enforce account isolation.
+
+Found another number format? [Open an issue](https://github.com/q576631118-glitch/social-metrics-zh/issues/new)
+with a synthetic value, field, expected output and actual result. Do not upload account exports.
 
 ## Batch analysis
 
