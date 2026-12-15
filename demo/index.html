@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Social Metrics ZH · 指标实验室</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>◩　Social Metrics ZH</strong><span>本地处理 · 不上传数据</span></header>
+<main>
+<h1>社媒指标检查</h1>
+<p>粘贴同一平台、同一统计周期的数据，检查异常并计算每条内容的表现。</p>
+<section>
+<div class="bar">
+<label>字段模板 <select id="platform"><option value="douyin">抖音</option><option value="xhs">小红书</option><option value="channels">视频号</option></select></label>
+<label>格式 <select id="format"><option>CSV</option><option>JSON</option></select></label>
+<button id="sample">载入模拟数据</button>
+</div>
+<textarea id="input" aria-label="原始数据" spellcheck="false"></textarea>
+<div class="bar"><button class="primary" id="run">检查并计算</button><span id="status" role="status"></span></div>
+</section>
+<section id="results" hidden>
+<div class="bar"><h2>标准化结果</h2><button id="save">下载 JSON</button></div>
+<div class="scroll"><table><thead><tr><th>记录</th><th>内容 ID</th><th>播放量</th><th>互动率</th><th>收藏率</th><th>转化率</th><th>完播率</th></tr></thead><tbody></tbody></table></div>
+<p>互动率 =（点赞 + 评论 + 分享 + 收藏）÷ 播放量。缺项或分母为零时显示「—」。</p>
+<details open><summary>数据检查</summary><ul></ul></details>
+</section>
+</main>
+<script src="../src/core.js"></script>
+<script src="../src/csv.js"></script>
+<script src="../src/batch.js"></script>
+<script src="demo.js"></script>
+</html>
