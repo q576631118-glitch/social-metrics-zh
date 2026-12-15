@@ -4,7 +4,9 @@
 
 [English](README.md) · [模拟表格](examples/douyin.csv) · [演示源码](demo/index.html)
 
-用于清洗中文社媒报表的 JavaScript 库。只处理你提供的数据，无运行时依赖，不登录或采集平台。开发版尚未发布到 npm。
+用于清洗中文社媒报表的 JavaScript 库。只处理你提供的数据，无运行时依赖，不登录或采集平台。
+
+npm 安装：`npm install social-metrics-zh@0.2.0`，使用 `const { analyze } = require('social-metrics-zh');`。下方示例在源码目录运行。
 
 ## 快速体验
 

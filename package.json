@@ -1,7 +1,10 @@
 {
   "name": "social-metrics-zh",
-  "version": "0.2.0-dev.0",
-  "private": true,
+  "version": "0.2.0",
+  "description": "Normalize Chinese social media metrics and validate CSV or JSON reports locally.",
+  "repository": {"type":"git","url":"git+https://github.com/q576631118-glitch/social-metrics-zh.git"},
+  "homepage": "https://q576631118-glitch.github.io/social-metrics-zh/demo/",
+  "files": ["index.js", "index.d.ts", "src/*.js", "README.zh-CN.md"],
   "license": "MIT",
   "main": "index.js",
   "types": "index.d.ts",

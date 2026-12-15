@@ -4,7 +4,9 @@
 
 [中文指南](README.zh-CN.md) · [Sample CSV](examples/douyin.csv) · [Contributing](CONTRIBUTING.md)
 
-Development version, not published to npm. Clone the repository and run
+Install from npm with `npm install social-metrics-zh@0.2.0` and use
+`const { analyze } = require('social-metrics-zh');`.
+For the source examples below, clone the repository and run
 `node examples/demo.js`. For the browser playground, run
 `python3 -m http.server 8974 --bind 127.0.0.1` at the repository root and visit
 http://127.0.0.1:8974/demo/ . The demo processes pasted data locally and previews
